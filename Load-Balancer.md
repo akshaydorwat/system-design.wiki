@@ -57,9 +57,12 @@ methods with which all its backends are verified; packets will only be forwarded
 
 # Fast Forwarding
 - To improve the throughput maglev bypasses the linux kernel all together
-- Linux networking stack is computation heavy
-- Maglev dont need any networking feature from linux kernel
+* Linux networking stack is computation heavy
+* Maglev dont need any networking feature from linux kernel
 - With the help of hardware support from NIC, packets bypasses the linux kernel and gets stored in the packet pool, which is allocated at the start.
+- There is no resource sharing between threads to avoid resource contention.
+- To ensure best performance, threads are pinned to the core.
+- Maglev processes the packets in the batch and adjusting the size of batch can improve performance.
 
 ![](https://adriancolyer.files.wordpress.com/2016/03/maglev-fig-5.png?w=600)
 # Direct Server Response
