@@ -53,7 +53,7 @@ methods with which all its backends are verified; packets will only be forwarded
 - If the backend is result is found and backend health is in good condition, then same result is reused.
 - Otherwise, consistent hashing module is consulted for the backend selection and the results is stored in the connection tracking table for future reference.
 - Connection tracking table is maintained per thread to avoid resource contention. 
-
+![](https://adriancolyer.files.wordpress.com/2016/03/maglev-fig-4.png?w=600)
 
 # Direct Server Response
 ## Need
