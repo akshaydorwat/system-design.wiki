@@ -43,6 +43,9 @@ Google Frontend Service flow:
 - At the forwarder, each VIP is configured with one or more backend pools, which are end point services.
 - Each backend pool, depending on its specific requirements, is associated with one or more health checking
 methods with which all its backends are verified; packets will only be forwarded to the healthy backends.
+- Sharding is important to provide isolation and ensure the quality of the service.
+- One maglev cluster can have multiple shards of the maglev
+
 
 
 
