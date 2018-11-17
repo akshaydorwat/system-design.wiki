@@ -46,7 +46,13 @@ methods with which all its backends are verified; packets will only be forwarded
 - Sharding is important to provide isolation and ensure the quality of the service.
 - One maglev cluster can have multiple shards of the maglev
 
-
+# Forwarder
+- Steering module receive the packet from NIC.
+- It computes the 5-tuple hash on the packet and based on the modulo selects the queue to further process the packet.
+- Every queue have packet rewriter thread, which picks up the packet and recomputes the 5-tuple hash and look into the connection tracking table for backend selection result.
+- If the backend is result is found and backend health is in good condition, then same result is reused.
+- Otherwise, consistent hashing module is consulted for the backend selection and the results is stored in the connection tracking table for future reference.
+- Connection tracking table is maintained per thread to avoid resource contention. 
 
 
 # Direct Server Response
