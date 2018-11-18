@@ -64,6 +64,14 @@ methods with which all its backends are verified; packets will only be forwarded
 - To ensure best performance, threads are pinned to the core.
 - Maglev processes the packets in the batch and adjusting the size of batch can improve performance.
 
+# Backend selection
+- TCP connections are stateful, therefore, it is critical to send packet all packets same connection to same backend pool.
+- This is achieved using connection tracking table.
+- If connection tracking table dont have the entry then consult the consistent hashing module to find healthy backend.
+- While adding and removing maglev from the pool will disrupt the traffic.
+- Connection table size is finite and entries are evicted when they expire.
+
+
 ![](https://adriancolyer.files.wordpress.com/2016/03/maglev-fig-5.png?w=600)
 # Direct Server Response
 ## Need
